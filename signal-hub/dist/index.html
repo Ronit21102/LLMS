@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#111827" />
+  <meta name="description" content="Bring conversations and learning events into one student view." />
+  <title>Signal Hub · Infinity Learn</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./connected.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-mark">∞</span><span><strong>Infinity Learn</strong><small>Signal Hub</small></span></div>
+      <nav aria-label="Main navigation">
+        <a class="nav-link active" href="#overview"><span>▦</span> Overview</a>
+        <a class="nav-link" href="#intake"><span>＋</span> Add signal</a>
+        <a class="nav-link" href="#students"><span>◉</span> Student view</a>
+      </nav>
+      <div class="sidebar-bottom"><span class="live-dot"></span> Private prototype <small>Demo records are fictional. Entries stay in this browser.</small></div>
+    </aside>
+    <main>
+      <header class="topbar">
+        <div class="eyebrow">STUDENT EXPERIENCE INTELLIGENCE</div>
+        <div class="top-actions"><span class="today" id="today"></span><button class="icon-button" id="reset-data" title="Reset sample data" aria-label="Reset sample data">↺</button></div>
+      </header>
+      <section class="hero" id="overview">
+        <div><div class="hero-kicker"><span class="live-dot"></span> TWO CHANNELS · ONE STUDENT STORY</div><h1>Understand the conversation.<br><em>See what happened next.</em></h1><p>Connect what students and parents say across calls and messages with the actions they take in the learning journey.</p></div>
+        <button class="primary-button" id="hero-add">Add a signal <span>＋</span></button>
+      </section>
+      <section class="stats" aria-label="Overview metrics">
+        <article class="stat"><span>Students tracked</span><strong id="stat-students">0</strong><small>Linked by student ID or phone</small></article>
+        <article class="stat"><span>Conversations</span><strong id="stat-conversations">0</strong><small>Calls and text platforms</small></article>
+        <article class="stat"><span>Project events</span><strong id="stat-events">0</strong><small>Actions from students or parents</small></article>
+        <article class="stat accent"><span>Regional language</span><strong id="stat-regional">0%</strong><small>Interactions in Indian languages</small></article>
+      </section>
+      <section class="section-header" id="intake"><div><div class="eyebrow">CAPTURE</div><h2>Two ways to add context</h2><p>Use the same student ID or phone number to link both channels.</p></div></section>
+      <div class="connection-banner" id="connection-banner">Checking backend connection…</div>
+      <div class="channel-grid">
+        <article class="channel-card conversation">
+          <div class="channel-top"><div class="channel-icon">▤</div><span class="channel-number">CHANNEL 01</span></div>
+          <h3>Conversations</h3><p>Voice call transcripts and messages from WhatsApp, SMS, chat, and other text platforms.</p>
+          <div class="channel-tags"><span>Voice calls</span><span>WhatsApp</span><span>SMS</span><span>Chat</span></div>
+          <button class="secondary-button" data-open="conversation">Add conversation <span>＋</span></button>
+          <button class="secondary-button upload-button" id="open-audio">Upload call recording <span>◉</span></button>
+        </article>
+        <article class="channel-card event">
+          <div class="channel-top"><div class="channel-icon">◈</div><span class="channel-number">CHANNEL 02</span></div>
+          <h3>Project events</h3><p>Learning, engagement, and purchase events performed by real students or parents.</p>
+          <div class="channel-tags"><span>Lessons</span><span>Tests</span><span>Enrolment</span><span>Payments</span></div>
+          <button class="secondary-button" data-open="event">Add project event <span>＋</span></button>
+        </article>
+      </div>
+      <section class="workspace" id="students">
+        <div class="section-header"><div><div class="eyebrow">CONNECTED VIEW</div><h2>Student activity</h2><p>Conversation and behaviour, together in time order.</p></div><div class="toolbar"><label class="search-wrap"><span>⌕</span><input id="search" type="search" placeholder="Search student, phone, or ID" aria-label="Search students"></label><select id="language-filter" aria-label="Filter by preferred language"><option value="">All languages</option></select></div></div>
+        <div class="workspace-grid"><div class="student-list" id="student-list" aria-label="Students"></div><div class="student-detail" id="student-detail"></div></div>
+      </section>
+      <footer>Infinity Learn Signal Hub <span>Prototype · Browser-local data</span></footer>
+    </main>
+  </div>
+  <dialog id="entry-dialog" aria-labelledby="dialog-title">
+    <form id="entry-form" method="dialog">
+      <div class="dialog-head"><div><div class="eyebrow" id="dialog-kicker"></div><h2 id="dialog-title"></h2></div><button type="button" class="close-button" id="close-dialog" aria-label="Close">×</button></div>
+      <p class="dialog-help" id="dialog-help"></p>
+      <div class="form-grid">
+        <label>Student or parent name <input name="name" required placeholder="e.g. Asha Sharma"></label>
+        <label>Student ID or phone <input name="identity" required placeholder="e.g. IL-1024 or +91…" autocomplete="off"></label>
+        <label>Actor <select name="actor"><option value="Student">Student</option><option value="Parent">Parent</option></select></label>
+        <label>Language <select name="language" id="form-language"></select></label>
+        <label id="source-field">Source <select name="source"><option>Voice call</option><option>WhatsApp</option><option>SMS</option><option>Website chat</option><option>Other text platform</option></select></label>
+        <label id="event-field" hidden>Event type <select name="eventType"><option>Lesson completed</option><option>Test attempted</option><option>App login</option><option>Counselling booked</option><option>Course enrolled</option><option>Payment completed</option><option>Payment abandoned</option><option>Support request</option><option>Other event</option></select></label>
+        <label>Date and time <input name="timestamp" type="datetime-local" required></label>
+      </div>
+      <label class="full-field" id="content-label"><span id="content-title">Transcript or message</span><textarea name="content" required rows="6" placeholder="Paste the original words in the language they were spoken or written."></textarea></label>
+      <label class="full-field" id="translation-field">English translation or note <textarea name="translation" rows="2" placeholder="Optional. Keep the original language above."></textarea></label>
+      <div class="form-error" id="form-error" role="alert"></div>
+      <div class="dialog-actions"><button type="button" class="quiet-button" id="cancel-dialog">Cancel</button><button class="primary-button" id="submit-entry" type="submit">Save signal</button></div>
+    </form>
+  </dialog>
+  <dialog id="audio-dialog" aria-labelledby="audio-title">
+    <form id="audio-form">
+      <div class="dialog-head"><div><div class="eyebrow">CHANNEL 01 · CALL AUDIO</div><h2 id="audio-title">Upload a call recording</h2></div><button type="button" class="close-button" id="close-audio" aria-label="Close">×</button></div>
+      <p class="dialog-help">Sarvam transcribes the original language after the call. The transcript then enters the counsellor analysis flow.</p>
+      <div class="form-grid">
+        <label>Student or parent name <input name="name" required></label>
+        <label>Student ID or phone <input name="identity" required></label>
+        <label>Actor <select name="actor"><option>Parent</option><option>Student</option></select></label>
+        <label>Language hint <select name="language" id="audio-language"></select></label>
+        <label>Date and time <input name="timestamp" type="datetime-local" required></label>
+        <label>Call recording <input name="file" type="file" accept=".wav,.mp3,.m4a,.mp4,.aac,.flac,.ogg,.webm,.amr,.wma,.aiff" required></label>
+      </div>
+      <div class="form-error" id="audio-error" role="alert"></div>
+      <div class="dialog-actions"><button type="button" class="quiet-button" id="cancel-audio">Cancel</button><button class="primary-button" type="submit">Start transcription</button></div>
+    </form>
+  </dialog>
+  <script src="./app.js"></script>
+</body>
+</html>

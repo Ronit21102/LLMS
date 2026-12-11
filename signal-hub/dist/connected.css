@@ -1,0 +1,16 @@
+.connection-banner{margin:0 0 14px;padding:11px 15px;border-radius:9px;background:#fff5db;color:#8d651e;font-size:13px;font-weight:700;border:1px solid #f1e2b4}
+.connection-banner.connected{background:#eaf7f2;color:#2c7f67;border-color:#d1ebdf}
+.upload-button{margin-top:9px}
+.upload-button:disabled{cursor:not-allowed;opacity:.5}
+.analysis-panel{background:#f5f1ff;border:1px solid #e7ddff;border-radius:12px;padding:18px;margin:0 0 20px}
+.analysis-header{display:flex;align-items:start;justify-content:space-between;gap:12px;margin:10px 0}
+.analysis-header strong{line-height:1.5;font-size:14px;color:#31374e}
+.analysis-panel p{font-size:13px;line-height:1.5;color:#536077;margin:9px 0}
+.analysis-panel .analysis-empty{margin-bottom:0}
+.sentiment{flex:none;border-radius:7px;padding:6px 9px;font-size:12px;font-weight:800;background:#e8e8ee;color:#5d6270;text-transform:capitalize}
+.sentiment.positive{background:#dff5e9;color:#187655}
+.sentiment.negative{background:#fde7e7;color:#af3544}
+.sentiment.mixed{background:#fff1d4;color:#9b691c}
+.analysis-insight{font-weight:700}
+.analysis-evidence{font-style:italic}
+.analysis-foot{font-size:12px;color:#8677aa;padding-top:7px}
