@@ -23,9 +23,15 @@ Open <http://127.0.0.1:8000/>. The interface detects the backend and uses server
 
 The previous [private Site](https://infinity-learn-signal-hub-20261211.test5106.chatgpt.site/) is still a static demo. This backend must be hosted with persistent storage and secrets before the published dashboard can run the pipeline.
 
+## Render hosting plan
+
+The repository root contains `render.yaml` for a single Python web service with a 1 GB persistent disk mounted at `/var/data`. Render uses `signal-hub/` as the root directory. Set `INGEST_API_KEY` and `SARVAM_API_KEY` as private environment values when creating the service. The service is intentionally configured on a paid compute plan because Render does not attach persistent disks to free services. Do not put real student data into a service without access controls, backups, and a retention policy.
+
+The Vercel frontend currently falls back to browser-local demo mode because it does not have a safe authenticated route to the hosted API. The hosted API is suitable for server-to-server ingestion once `INGEST_API_KEY` is set; browser integration needs a user login or authenticated proxy.
+
 ## Ingestion API
 
-External callers send `X-Ingest-Key: <INGEST_API_KEY>`. Requests from localhost are allowed for development; remote requests require the key. Set `INGEST_API_KEY` before exposing the service.
+External callers send `X-Ingest-Key: <INGEST_API_KEY>`. Localhost requests are allowed without it only when `APP_ENV=local`; production defaults to fail closed. Set `INGEST_API_KEY` before exposing the service.
 
 | Method | Endpoint | Purpose |
 | --- | --- | --- |

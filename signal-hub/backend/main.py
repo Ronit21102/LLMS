@@ -51,7 +51,7 @@ def require_ingest(request: Request, x_ingest_key: str | None = Header(default=N
     configured = os.getenv("INGEST_API_KEY", "")
     if configured and x_ingest_key == configured:
         return
-    if request.client and request.client.host in {"127.0.0.1", "::1", "testclient"}:
+    if os.getenv("APP_ENV") == "local" and request.client and request.client.host in {"127.0.0.1", "::1", "testclient"}:
         return
     raise HTTPException(401, "X-Ingest-Key is required")
 
@@ -161,7 +161,7 @@ def create_app(data_dir: str | None = None, sarvam: SarvamClient | None = None):
     @app.websocket("/api/calls/live")
     async def live(websocket: WebSocket):
         configured = os.getenv("INGEST_API_KEY", "")
-        local = websocket.client and websocket.client.host in {"127.0.0.1", "::1", "testclient"}
+        local = os.getenv("APP_ENV") == "local" and websocket.client and websocket.client.host in {"127.0.0.1", "::1", "testclient"}
         if not local and (not configured or websocket.headers.get("x-ingest-key") != configured):
             await websocket.close(code=1008)
             return

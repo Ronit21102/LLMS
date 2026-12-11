@@ -39,7 +39,8 @@ class FakeSarvam:
 
 
 @pytest.mark.asyncio
-async def test_channels_and_recording_link_into_counsellor_brief(tmp_path):
+async def test_channels_and_recording_link_into_counsellor_brief(tmp_path, monkeypatch):
+    monkeypatch.setenv("APP_ENV", "local")
     app = create_app(str(tmp_path), FakeSarvam())
     transport = httpx.ASGITransport(app=app)
     async with httpx.AsyncClient(transport=transport, base_url="http://testserver") as client:
@@ -146,3 +147,15 @@ async def test_crm_webhook_contains_reviewable_sentiment_and_language():
     assert payload["student_external_id"] == "IL-1024"
     assert payload["counsellor_brief"]["sentiment_score"] == -0.25
     assert payload["counsellor_brief"]["preferred_language"] == "Hindi"
+
+
+@pytest.mark.asyncio
+async def test_production_ingestion_fails_closed_without_key(tmp_path, monkeypatch):
+    monkeypatch.setenv("APP_ENV", "production")
+    monkeypatch.delenv("INGEST_API_KEY", raising=False)
+    app = create_app(str(tmp_path), FakeSarvam())
+    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://testserver") as client:
+        assert (await client.get("/api/health")).status_code == 200
+        assert (await client.get("/api/records")).status_code == 401
+        monkeypatch.setenv("INGEST_API_KEY", "private-test-key")
+        assert (await client.get("/api/records", headers={"X-Ingest-Key": "private-test-key"})).status_code == 200

@@ -1,0 +1,25 @@
+services:
+  - type: web
+    runtime: python
+    name: signal-hub-api
+    rootDir: signal-hub
+    region: singapore
+    plan: 0.5c-512mb
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn backend.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    disk:
+      name: signal-hub-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: DATA_DIR
+        value: /var/data
+      - key: ANALYSIS_MODEL
+        value: sarvam-105b
+      - key: INGEST_API_KEY
+        sync: false
+      - key: SARVAM_API_KEY
+        sync: false
